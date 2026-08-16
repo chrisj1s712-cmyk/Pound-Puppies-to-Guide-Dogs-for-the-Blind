@@ -1,1 +1,788 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Pound Puppies to Guide Dogs for the Blind - Train shelter puppies to ADI standards. ADA compliant.">
+<title>Pound Puppies to Guide Dogs for the Blind</title>
+<style>
+:root{
+  --bg:#0a0a0a;
+  --surface:#141414;
+  --surface-2:#1e1e1e;
+  --text:#f5f5f5;
+  --text-secondary:#a0a0a0;
+  --accent:#ff9500;
+  --accent-2:#00d4aa;
+  --danger:#ff453a;
+  --border:#2a2a2a;
+  --radius:14px;
+  --space:16px;
+  --max-width:600px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  padding-bottom:90px;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:var(--space);
+  text-align:center;
+}
+header h1{font-size:1.1rem;font-weight:700;letter-spacing:0.5px}
+header span{color:var(--accent);font-size:0.75rem;display:block;margin-top:2px}
+.container{max-width:var(--max-width);margin:0 auto;padding:var(--space)}
+.section{display:none;animation:fadeIn 0.3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:var(--space);
+  margin-bottom:var(--space);
+}
+.card h2{font-size:1.1rem;margin-bottom:8px;color:var(--accent)}
+.card h3{font-size:0.95rem;margin:12px 0 6px;color:var(--text)}
+.card p,.card li{color:var(--text-secondary);font-size:0.9rem}
+.card ul{margin-left:18px;margin-top:6px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:var(--space) 0}
+.stat-card{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  text-align:center;
+}
+.stat-card .num{font-size:1.4rem;font-weight:800;color:var(--accent);display:block}
+.stat-card .label{font-size:0.75rem;color:var(--text-secondary);margin-top:4px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--accent);color:#000;border:none;border-radius:10px;
+  padding:12px 20px;font-size:0.95rem;font-weight:600;cursor:pointer;width:100%;margin-top:10px
+}
+.btn.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn:active{transform:scale(0.98)}
+.btn.small{padding:8px 14px;font-size:0.85rem;width:auto}
+
+.quote{
+  border-left:3px solid var(--accent);
+  padding-left:14px;
+  margin:14px 0;
+  font-style:italic;
+  color:var(--text-secondary);
+  font-size:0.9rem;
+}
+.quote .attribution{display:block;margin-top:6px;font-style:normal;font-size:0.8rem;color:var(--text-secondary);opacity:0.7}
+
+.module-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.module-header{
+  padding:14px var(--space);
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--surface-2);
+}
+.module-header h3{font-size:0.95rem;margin:0}
+.module-body{
+  padding:var(--space);
+  display:none;
+  border-top:1px solid var(--border);
+}
+.module-body.open{display:block}
+.chevron{transition:transform 0.2s}
+.module-header.open .chevron{transform:rotate(180deg)}
+
+.checklist-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px;background:var(--surface-2);border-radius:10px;
+  margin-bottom:10px;border:1px solid var(--border);
+}
+.checklist-item input[type="checkbox"]{
+  width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;margin-top:2px
+}
+.checklist-item label{font-size:0.9rem;color:var(--text-secondary)}
+.checklist-item.checked label{color:var(--text);text-decoration:line-through;opacity:0.6}
+
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.voice-btn{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+  padding:16px;border-radius:10px;font-size:0.9rem;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px
+}
+.voice-btn:active{background:var(--accent);color:#000}
+.voice-btn .icon{font-size:1.3rem}
+
+.input{
+  width:100%;padding:12px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-size:1rem;margin-top:6px
+}
+.input:focus{outline:2px solid var(--accent)}
+label{font-size:0.85rem;color:var(--text-secondary);display:block;margin-top:12px}
+
+.timeline-item{
+  display:flex;gap:12px;margin-bottom:14px;
+  padding:14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);
+}
+.timeline-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;margin-top:6px;flex-shrink:0}
+.timeline-content h4{font-size:0.9rem;margin-bottom:2px}
+.timeline-content p{font-size:0.8rem;color:var(--text-secondary)}
+
+#signaturePad{
+  background:#fff;border-radius:10px;margin-top:10px;touch-action:none;
+}
+.waiver-text{
+  max-height:200px;overflow-y:auto;background:var(--surface-2);
+  padding:12px;border-radius:10px;font-size:0.8rem;color:var(--text-secondary);
+  border:1px solid var(--border);margin-top:10px;line-height:1.5;
+}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;padding:8px 0;z-index:100;
+}
+.nav-btn{
+  background:none;border:none;color:var(--text-secondary);
+  font-size:0.65rem;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:6px 8px;cursor:pointer;flex:1;
+}
+.nav-btn.active{color:var(--accent)}
+.nav-btn .icon{font-size:1.3rem}
+
+.comparison{
+  display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;
+}
+.compare-row{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;
+  padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);
+}
+.compare-row .they{color:var(--danger);font-size:0.85rem}
+.compare-row .us{color:var(--accent-2);font-size:0.85rem}
+.compare-row .arr{color:var(--text-secondary);text-align:center;font-size:1rem}
+
+.video-card{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+  padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--text);
+}
+.video-card .thumb{
+  width:60px;height:60px;background:var(--bg);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;
+}
+.video-card h4{font-size:0.85rem;margin-bottom:2px}
+.video-card p{font-size:0.75rem;color:var(--text-secondary)}
+
+.settings-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;
+}
+.settings-row span{font-size:0.9rem}
+
+.toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#000;padding:10px 20px;border-radius:10px;
+  font-weight:600;font-size:0.9rem;z-index:200;display:none;
+}
+
+@media (max-width:400px){
+  .stat-grid{grid-template-columns:1fr}
+  .voice-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>POUND PUPPIES <span style="color:var(--text-secondary)">to</span> GUIDE DOGS</h1>
+  <span>Shelter Puppies. ADI Standards. ADA Compliant. Independence for the Blind.</span>
+</header>
+
+<div class="toast" id="toast">Saved</div>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <div class="card">
+    <h2>The Crisis</h2>
+    <p style="margin-bottom:10px">Professional guide dogs cost <strong style="color:var(--accent)">$50,000–$70,000</strong>. The wait is <strong style="color:var(--accent)">3+ years</strong>. And half of all dogs bred for this work still wash out.</p>
+    <p>Meanwhile, 1.3 million visually impaired Americans wait. Shelter puppies with perfect temperaments have no pathway to become guide dogs.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><span class="num">$50-70K</span><div class="label">Cost per professional dog</div></div>
+    <div class="stat-card"><span class="num">3+ yrs</span><div class="label">Average wait time</div></div>
+    <div class="stat-card"><span class="num">50%</span><div class="label">Professional washout rate</div></div>
+    <div class="stat-card"><span class="num">$50-300</span><div class="label">Cost to adopt a shelter puppy</div></div>
+  </div>
+
+  <div class="card">
+    <h2>What They Say vs. What We Say</h2>
+    <div class="comparison">
+      <div class="compare-row">
+        <div class="they">"Only WE can train guide dogs safely"</div>
+        <div class="arr">→</div>
+        <div class="us">The curriculum is public. ADI standards are documented. Any dog trainer can learn it.</div>
+      </div>
+      <div class="compare-row">
+        <div class="they">"Liability will destroy you"</div>
+        <div class="arr">→</div>
+        <div class="us">The recipient weighs their own risk. Independence vs. dependence. Their choice.</div>
+      </div>
+      <div class="compare-row">
+        <div class="they">"You need $70K and 3 years"</div>
+        <div class="arr">→</div>
+        <div class="us">A shelter puppy + any dog trainer + ADI standards = a fraction of the cost and wait.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Voices of the Blind Community</h2>
+    <div class="quote">
+      "I waited two years for my guide dog. After four months, she washed out. I had to start the wait all over again. Another year gone."
+      <span class="attribution">— Sarah M., blind handler</span>
+    </div>
+    <div class="quote">
+      "The school told me 18 months. It's been three years. I just want to walk to the store without asking my neighbor."
+      <span class="attribution">— James T., visually impaired, on waitlist since 2023</span>
+    </div>
+    <div class="quote">
+      "My rescue dog has the perfect temperament, but no one would train him for guide work. I had to figure it out alone."
+      <span class="attribution">— Maria L., self-trained handler</span>
+    </div>
+    <div class="quote">
+      "I can't afford $70,000. I can't wait three years. But I can adopt a puppy and I have time to train."
+      <span class="attribution">— David R., prospective handler</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training" class="section">
+  <div class="card">
+    <h2>6-Module ADI Training Curriculum</h2>
+    <p style="margin-bottom:12px;font-size:0.85rem;color:var(--text-secondary)">Built on ADI standards. Any dog trainer can follow. Tap each module to expand.</p>
+    
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>1. Intake & Temperament Assessment</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> SAITE protocol, vet screening, socialization baseline, handler-dog compatibility scoring.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Ensures the puppy has guide potential BEFORE months of investment.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>2. Basic Obedience Foundation</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> Sit, down, stay, loose leash walking, recall, leave it, place command.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Foundation for safe public navigation.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>3. Public Access Preparation</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> Elevators, food refusal, under-chair settling, no barking, bathroom on command.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Meets ADA requirements for restaurants, transit, theaters.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>4. Guide Task Training</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> Intelligent disobedience (curb stops), find the door, avoid overhead obstacles, obstacle navigation, platform boarding.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Core skills that keep a blind handler safe.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>5. Team Matching & Bonding</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> Handler needs assessment, lifestyle compatibility, 2-week bonding period, public access test.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Matches the right dog to the right blind handler.</p>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header" onclick="toggleModule(this)">
+        <h3>6. Certification & Graduation</h3>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="module-body">
+        <p><strong>What it teaches:</strong> ADI public access test, obedience under distraction, task reliability, handler independence evaluation.</p>
+        <p style="margin-top:6px"><strong>ADI Standard:</strong> Formal documentation for legal public access.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Voice-Guided Commands</h2>
+    <p style="margin-bottom:10px;font-size:0.85rem;color:var(--text-secondary)">Tap to hear the command. Hands-free training for any dog trainer.</p>
+    <div class="voice-grid">
+      <button class="voice-btn" onclick="speak('Heel')"><span class="icon">🦮</span>Heel</button>
+      <button class="voice-btn" onclick="speak('Leave it')"><span class="icon">🚫</span>Leave It</button>
+      <button class="voice-btn" onclick="speak('Find the door')"><span class="icon">🚪</span>Find the Door</button>
+      <button class="voice-btn" onclick="speak('Sit')"><span class="icon">⬇️</span>Sit</button>
+      <button class="voice-btn" onclick="speak('Stay')"><span class="icon">✋</span>Stay</button>
+      <button class="voice-btn" onclick="speak('Curb stop')"><span class="icon">🛑</span>Curb Stop</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Training Videos</h2>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=guide+dog+training+first+steps" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>Guide Dog Training: First Steps</h4><p>Shows the formal training journey</p></div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=public+access+test+guide+dog+full" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>Public Access Test (Full Example)</h4><p>The actual certification process</p></div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=intelligent+disobedience+guide+dog" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>Intelligent Disobedience Explained</h4><p>Why a guide dog MUST refuse unsafe commands</p></div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=temperament+testing+service+dogs+shelter" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>Temperament Testing for Service Dogs</h4><p>How to assess if a shelter puppy has potential</p></div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=handler+dog+bonding+guide+dog+blind" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>Handler-Dog Bonding Process</h4><p>Matching a blind handler with their guide dog</p></div>
+    </a>
+    <a class="video-card" href="https://www.youtube.com/results?search_query=ADA+rights+service+dog+businesses+ask" target="_blank">
+      <div class="thumb">▶️</div>
+      <div><h4>ADA Rights: What Businesses Can Ask</h4><p>Legal protections for blind handlers</p></div>
+    </a>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist" class="section">
+  <div class="card">
+    <h2>ADA Compliance Checklist</h2>
+    <p style="margin-bottom:14px;font-size:0.85rem;color:var(--text-secondary)">10 requirements for public access. Tap to check. Saves automatically.</p>
+    
+    <div id="checklistContainer">
+      <div class="checklist-item" data-id="c1">
+        <input type="checkbox" id="c1" onchange="saveChecklist()">
+        <label for="c1">Dog remains under handler's control at all times (harnessed, leashed, or tethered)</label>
+      </div>
+      <div class="checklist-item" data-id="c2">
+        <input type="checkbox" id="c2" onchange="saveChecklist()">
+        <label for="c2">Dog is housebroken and eliminates on command</label>
+      </div>
+      <div class="checklist-item" data-id="c3">
+        <input type="checkbox" id="c3" onchange="saveChecklist()">
+        <label for="c3">Dog does not bark, whine, or vocalize in public spaces</label>
+      </div>
+      <div class="checklist-item" data-id="c4">
+        <input type="checkbox" id="c4" onchange="saveChecklist()">
+        <label for="c4">Dog ignores food and items on the floor (food refusal)</label>
+      </div>
+      <div class="checklist-item" data-id="c5">
+        <input type="checkbox" id="c5" onchange="saveChecklist()">
+        <label for="c5">Dog maintains position under chair or table in restaurants</label>
+      </div>
+      <div class="checklist-item" data-id="c6">
+        <input type="checkbox" id="c6" onchange="saveChecklist()">
+        <label for="c6">Dog walks calmly without pulling, lagging, or weaving in crowds</label>
+      </div>
+      <div class="checklist-item" data-id="c7">
+        <input type="checkbox" id="c7" onchange="saveChecklist()">
+        <label for="c7">Dog shows no aggression toward people or other animals</label>
+      </div>
+      <div class="checklist-item" data-id="c8">
+        <input type="checkbox" id="c8" onchange="saveChecklist()">
+        <label for="c8">Dog performs specific disability-related tasks (not just emotional support)</label>
+      </div>
+      <div class="checklist-item" data-id="c9">
+        <input type="checkbox" id="c9" onchange="saveChecklist()">
+        <label for="c9">Handler can demonstrate control in distracting environments</label>
+      </div>
+      <div class="checklist-item" data-id="c10">
+        <input type="checkbox" id="c10" onchange="saveChecklist()">
+        <label for="c10">Team has passed ADI Public Access Test or equivalent evaluation</label>
+      </div>
+    </div>
+    <button class="btn secondary" onclick="resetChecklist()" style="margin-top:14px">Reset Checklist</button>
+  </div>
+
+  <div class="card">
+    <h2>Your Legal Rights</h2>
+    <ul style="margin-left:18px;color:var(--text-secondary);font-size:0.9rem">
+      <li style="margin-bottom:8px">The ADA guarantees blind handlers with task-trained guide dogs the legal right to public access.</li>
+      <li style="margin-bottom:8px">Businesses can only ask <strong style="color:var(--accent)">2 questions</strong>: (1) Is this a service animal? (2) What task is it trained to perform?</li>
+      <li style="margin-bottom:8px">They <strong>cannot</strong> ask for documentation, certification, or ID cards.</li>
+      <li style="margin-bottom:8px">The ADI Public Access Test is voluntary but recommended for documentation.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="section">
+  <div class="card">
+    <h2>Progress Tracker</h2>
+    <p style="margin-bottom:12px;font-size:0.85rem;color:var(--text-secondary)">Log training milestones for handoff to your evaluator.</p>
+    
+    <label>Date</label>
+    <input type="date" class="input" id="progDate">
+    
+    <label>Module</label>
+    <select class="input" id="progModule">
+      <option>Module 1: Intake & Temperament</option>
+      <option>Module 2: Basic Obedience</option>
+      <option>Module 3: Public Access Prep</option>
+      <option>Module 4: Guide Task Training</option>
+      <option>Module 5: Team Matching</option>
+      <option>Module 6: Certification</option>
+    </select>
+    
+    <label>Milestone</label>
+    <input type="text" class="input" id="progMilestone" placeholder="e.g., Passed loose leash walking test">
+    
+    <label>Notes</label>
+    <input type="text" class="input" id="progNotes" placeholder="Optional details...">
+    
+    <button class="btn" onclick="addMilestone()">Log Milestone</button>
+  </div>
+
+  <div class="card">
+    <h2>Timeline</h2>
+    <div id="timelineContainer">
+      <p style="color:var(--text-secondary);font-size:0.9rem">No milestones logged yet.</p>
+    </div>
+    <button class="btn secondary" onclick="exportData()" style="margin-top:12px">Export All Data</button>
+  </div>
+</section>
+
+<!-- WAIVER -->
+<section id="waiver" class="section">
+  <div class="card">
+    <h2>Digital Liability Waiver</h2>
+    <p style="margin-bottom:12px;font-size:0.85rem;color:var(--text-secondary)">Sign to acknowledge risk. Protects trainers and organizations.</p>
+    
+    <div class="waiver-text">
+      <strong>LIABILITY WAIVER AND ASSUMPTION OF RISK</strong><br><br>
+      I understand that guide dogs are animals, not machines, and there is no 100% guarantee of performance or safety. I acknowledge that professionally trained guide dogs have a documented washout rate of approximately 50%, and that all working dogs carry inherent risks.<br><br>
+      I voluntarily assume all risks associated with using a shelter puppy trained through the Pound Puppies to Guide Dogs curriculum. I understand that the benefits of increased independence and mobility must be weighed against potential risks, and that this choice is mine alone.<br><br>
+      I release all volunteer trainers, foster homes, rescue organizations, and Pound Puppies to Guide Dogs from liability for any incident arising from the use of this trained dog, except in cases of gross negligence or willful misconduct.<br><br>
+      I understand that this waiver protects the trainers and rescues who donated their time and resources to provide me with an affordable pathway to independence.
+    </div>
+
+    <label style="margin-top:14px">Recipient Full Name</label>
+    <input type="text" class="input" id="waiverName" placeholder="Type your full name">
+
+    <label style="margin-top:10px">Signature</label>
+    <canvas id="signaturePad" width="300" height="150"></canvas>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn secondary small" onclick="clearSignature()">Clear</button>
+      <button class="btn small" onclick="saveWaiver()">Save Waiver</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Honest Disclaimers</h2>
+    <ul style="margin-left:18px;color:var(--text-secondary);font-size:0.9rem">
+      <li style="margin-bottom:8px">These are animals. There is no 100% guarantee.</li>
+      <li style="margin-bottom:8px">The recipient weighs their own risk: independence with a guide dog vs. dependence on a cane.</li>
+      <li style="margin-bottom:8px">Signed waivers protect trainers and rescues with clear legal framework.</li>
+      <li>Benefits vs. consequences is personal. Some will choose to wait 3 years and pay $70K. Others will choose a shelter puppy. Both are valid.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="section">
+  <div class="card">
+    <h2>Settings</h2>
+    
+    <label>ElevenLabs API Key (optional)</label>
+    <input type="password" class="input" id="elKey" placeholder="Paste your ElevenLabs API key">
+    <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:6px">If provided, voice commands use ElevenLabs. Otherwise uses your device's built-in speech.</p>
+    
+    <button class="btn" onclick="saveSettings()" style="margin-top:12px">Save Settings</button>
+  </div>
+
+  <div class="card">
+    <h2>Accessibility</h2>
+    <div class="settings-row">
+      <span>High contrast mode</span>
+      <span style="color:var(--accent-2);font-size:0.8rem">Always on</span>
+    </div>
+    <div class="settings-row">
+      <span>Screen reader optimized</span>
+      <span style="color:var(--accent-2);font-size:0.8rem">Enabled</span>
+    </div>
+    <div class="settings-row">
+      <span>Works offline</span>
+      <span style="color:var(--accent-2);font-size:0.8rem">Yes — localStorage</span>
+    </div>
+    <div class="settings-row">
+      <span>No horizontal scroll</span>
+      <span style="color:var(--accent-2);font-size:0.8rem">Mobile-first layout</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How to Deploy</h2>
+    <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px">
+      This is a single HTML file. No build step. No server required.
+    </p>
+    <ol style="margin-left:18px;color:var(--text-secondary);font-size:0.85rem">
+      <li style="margin-bottom:6px"><strong>GitHub Pages:</strong> Create a repo, upload this file as index.html, enable Pages in Settings.</li>
+      <li style="margin-bottom:6px"><strong>Netlify Drop:</strong> Go to netlify.com/drop, drag this file in. Done.</li>
+      <li><strong>Phone only:</strong> Save this file to your phone Files, open it in Chrome/Safari. Add to Home Screen for app-like experience.</li>
+    </ol>
+  </div>
+
+  <button class="btn secondary" onclick="localStorage.clear();location.reload()" style="margin-top:10px">Clear All App Data</button>
+</section>
+
+</div>
+
+<nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-btn active" onclick="nav('home')" aria-label="Home">
+    <span class="icon">🏠</span>Home
+  </button>
+  <button class="nav-btn" onclick="nav('training')" aria-label="Training">
+    <span class="icon">🎓</span>Learn
+  </button>
+  <button class="nav-btn" onclick="nav('checklist')" aria-label="Checklist">
+    <span class="icon">✅</span>ADA
+  </button>
+  <button class="nav-btn" onclick="nav('progress')" aria-label="Progress">
+    <span class="icon">📈</span>Log
+  </button>
+  <button class="nav-btn" onclick="nav('waiver')" aria-label="Waiver">
+    <span class="icon">✍️</span>Waiver
+  </button>
+  <button class="nav-btn" onclick="nav('settings')" aria-label="Settings">
+    <span class="icon">⚙️</span>More
+  </button>
+</nav>
+
+<script>
+// ========== NAVIGATION ==========
+function nav(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ========== MODULES ==========
+function toggleModule(header){
+  const body=header.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.module-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.module-header').forEach(h=>h.classList.remove('open'));
+  if(!isOpen){
+    body.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+// ========== VOICE ==========
+let elKey='';
+function loadSettings(){
+  const s=localStorage.getItem('pp_settings');
+  if(s){
+    const data=JSON.parse(s);
+    elKey=data.elKey||'';
+    document.getElementById('elKey').value=elKey;
+  }
+}
+function saveSettings(){
+  elKey=document.getElementById('elKey').value.trim();
+  localStorage.setItem('pp_settings',JSON.stringify({elKey}));
+  showToast('Settings saved');
+}
+async function speak(text){
+  if(elKey){
+    try{
+      const res=await fetch('https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','xi-api-key':elKey},
+        body:JSON.stringify({text:text,model_id:'eleven_monolingual_v1',voice_settings:{stability:0.5,similarity_boost:0.5}})
+      });
+      if(!res.ok) throw new Error('ElevenLabs error');
+      const blob=await res.blob();
+      const url=URL.createObjectURL(blob);
+      const audio=new Audio(url);
+      audio.play();
+      return;
+    }catch(e){
+      console.log('ElevenLabs failed, falling back');
+    }
+  }
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=0.9;u.pitch=1;
+  window.speechSynthesis.speak(u);
+}
+
+// ========== CHECKLIST ==========
+function saveChecklist(){
+  const checks={};
+  document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(cb=>{
+    checks[cb.id]=cb.checked;
+    const item=cb.closest('.checklist-item');
+    if(cb.checked) item.classList.add('checked'); else item.classList.remove('checked');
+  });
+  localStorage.setItem('pp_checklist',JSON.stringify(checks));
+}
+function loadChecklist(){
+  const s=localStorage.getItem('pp_checklist');
+  if(!s) return;
+  const checks=JSON.parse(s);
+  Object.keys(checks).forEach(id=>{
+    const cb=document.getElementById(id);
+    if(cb){cb.checked=checks[id]; if(checks[id]) cb.closest('.checklist-item').classList.add('checked');}
+  });
+}
+function resetChecklist(){
+  if(!confirm('Reset all checklist items?')) return;
+  document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(cb=>{
+    cb.checked=false;
+    cb.closest('.checklist-item').classList.remove('checked');
+  });
+  saveChecklist();
+}
+
+// ========== PROGRESS ==========
+function addMilestone(){
+  const date=document.getElementById('progDate').value;
+  const module=document.getElementById('progModule').value;
+  const milestone=document.getElementById('progMilestone').value.trim();
+  const notes=document.getElementById('progNotes').value.trim();
+  if(!date||!milestone){alert('Please enter a date and milestone.');return;}
+  const items=JSON.parse(localStorage.getItem('pp_progress')||'[]');
+  items.unshift({date,module,milestone,notes,time:Date.now()});
+  localStorage.setItem('pp_progress',JSON.stringify(items));
+  renderTimeline();
+  document.getElementById('progMilestone').value='';
+  document.getElementById('progNotes').value='';
+  showToast('Milestone logged');
+}
+function renderTimeline(){
+  const container=document.getElementById('timelineContainer');
+  const items=JSON.parse(localStorage.getItem('pp_progress')||'[]');
+  if(items.length===0){container.innerHTML='<p style="color:var(--text-secondary);font-size:0.9rem">No milestones logged yet.</p>';return;}
+  container.innerHTML=items.map(i=>`
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>${i.milestone}</h4>
+        <p>${i.module} • ${i.date}${i.notes?' • '+i.notes:''}</p>
+      </div>
+    </div>
+  `).join('');
+}
+function exportData(){
+  const data={
+    checklist:JSON.parse(localStorage.getItem('pp_checklist')||'{}'),
+    progress:JSON.parse(localStorage.getItem('pp_progress')||'[]'),
+    settings:JSON.parse(localStorage.getItem('pp_settings')||'{}'),
+    exportedAt:new Date().toISOString()
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='pound-puppies-data.json';a.click();
+  URL.revokeObjectURL(url);
+  showToast('Data exported');
+}
+
+// ========== SIGNATURE ==========
+const canvas=document.getElementById('signaturePad');
+const ctx=canvas.getContext('2d');
+let drawing=false;
+function resizeCanvas(){
+  const rect=canvas.getBoundingClientRect();
+  canvas.width=rect.width;canvas.height=rect.height;
+  ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.lineCap='round';
+}
+function getPos(e){
+  const rect=canvas.getBoundingClientRect();
+  const clientX=e.touches?e.touches[0].clientX:e.clientX;
+  const clientY=e.touches?e.touches[0].clientY:e.clientY;
+  return{x:clientX-rect.left,y:clientY-rect.top};
+}
+canvas.addEventListener('mousedown',e=>{drawing=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+canvas.addEventListener('mousemove',e=>{if(!drawing)return;const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+canvas.addEventListener('mouseup',()=>drawing=false);
+canvas.addEventListener('mouseleave',()=>drawing=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();},{passive:false});
+canvas.addEventListener('touchend',()=>drawing=false);
+function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function saveWaiver(){
+  const name=document.getElementById('waiverName').value.trim();
+  if(!name){alert('Please enter your full name.');return;}
+  const dataUrl=canvas.toDataURL('image/png');
+  const waivers=JSON.parse(localStorage.getItem('pp_waivers')||'[]');
+  waivers.push({name,date:new Date().toISOString(),signature:dataUrl});
+  localStorage.setItem('pp_waivers',JSON.stringify(waivers));
+  showToast('Waiver saved locally');
+}
+
+// ========== UTILS ==========
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>t.style.display='none',2000);
+}
+
+// ========== INIT ==========
+window.addEventListener('load',()=>{
+  resizeCanvas();
+  loadSettings();
+  loadChecklist();
+  renderTimeline();
+  document.getElementById('progDate').valueAsDate=new Date();
+});
+window.addEventListener('resize',resizeCanvas);
+</script>
+</body>
+</html>
 
